@@ -1,0 +1,6 @@
+target/
+gatling-results/
+.idea/
+*.iml
+.vscode/
+*.log

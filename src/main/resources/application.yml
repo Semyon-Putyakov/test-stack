@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: simple-observability-app
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/messages}
+    username: ${DB_USERNAME:app}
+    password: ${DB_PASSWORD:app}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        max.block.ms: 2000
+    consumer:
+      group-id: simple-observability-app
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.example.observability.event
+        spring.json.value.default.type: com.example.observability.event.MessageEvent
+
+# kafka
+app:
+  kafka:
+    topic: message-events
+
+# Spring Actuator
+management:
+  endpoints:
+    web:
+      exposure: # /health для докера и к8с через probe
+        include: health,info,prometheus #Prometheus забирает метрики
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+      group:
+        readiness:
+          include: readinessState,db # Проверяет готовность Spring и соединение с БД
+  metrics:
+    tags:
+      application: ${spring.application.name} # Добавляет имя приложения ко всем метрикам
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true # Собирает распределение времени HTTP-запросов

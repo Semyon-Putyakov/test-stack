@@ -1,0 +1,7 @@
+target
+gatling-results
+.git
+.idea
+.vscode
+README.md
+k8s

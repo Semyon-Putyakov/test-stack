@@ -1,0 +1,16 @@
+#конфигурация Prometheus для к8с
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: simple-observability-app
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["app:8080"]
+
+  - job_name: postgres
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+# Метрики самого Kafka-брокера пока не собираются. Для них нужно отдельно добавить Kafka JMX Exporter и ещё один job в Prometheus.

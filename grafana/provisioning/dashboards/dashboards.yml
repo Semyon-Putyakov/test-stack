@@ -1,0 +1,12 @@
+# это для докер компоус тестов
+apiVersion: 1
+
+providers:
+  - name: demo-dashboards
+    orgId: 1
+    folder: Simple demo
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,29 @@
+#Одноразовая задача для запуска Gatling теста
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: gatling-load-test
+  namespace: observability-demo
+
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: gatling-load-test
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: gatling
+          image: simple-observability-gatling:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: BASE_URL
+              value: http://app:8080
+            - name: INFLUX_URL
+              value: http://influxdb:8086
+            - name: USERS
+              value: "10"
+            - name: DURATION_SECONDS
+              value: "20"

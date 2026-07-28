@@ -1,0 +1,5 @@
+#Пространство имён для всего проекта
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability-demo

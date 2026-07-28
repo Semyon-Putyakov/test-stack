@@ -1,0 +1,7 @@
+#отдельный докер для нагрузочного теста Gatling
+FROM maven:3.9.11-eclipse-temurin-21-alpine
+WORKDIR /workspace
+COPY pom.xml .
+RUN mvn -q -DskipTests dependency:go-offline
+COPY src src
+ENTRYPOINT ["mvn", "gatling:test"]

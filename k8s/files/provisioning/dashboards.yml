@@ -1,0 +1,11 @@
+#говорит Grafana из какой папки загружать дашборды
+apiVersion: 1
+
+providers:
+  - name: kubernetes-demo
+    folder: Simple demo
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

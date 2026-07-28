@@ -1,0 +1,28 @@
+#Собирает K8s проект
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: observability-demo
+
+resources:
+  - namespace.yaml
+  - stack.yaml
+
+# в stack.yaml используется для подключения ConfigMap в контейнере Grafana
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=files/prometheus.yml
+  - name: grafana-datasources
+    files:
+      - datasources.yml=files/provisioning/datasources.yml
+
+  - name: grafana-dashboard-provider
+    files:
+      - dashboards.yml=files/provisioning/dashboards.yml
+  - name: grafana-dashboards
+    files:
+      - overview.json=files/dashboards/overview.json
+
+generatorOptions:
+  disableNameSuffixHash: true
